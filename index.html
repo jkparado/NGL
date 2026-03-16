@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secret Question</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background-image:url("Cat_August_2010-4.jpg"); /* cat background */
+    background-size:cover;
+    background-position:center;
+    height:100vh;
+}
+
+.container{
+    margin-top:150px;
+    background:rgba(255,255,255,0.8);
+    display:inline-block;
+    padding:30px;
+    border-radius:15px;
+}
+
+button{
+    padding:10px 25px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background-color:#4CAF50;
+    color:white;
+}
+
+#no{
+    background-color:#ff4d4d;
+    color:white;
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Crush mo ba ako? 😳</h1>
+
+<button id="yes" onclick="yesClicked()">Yes</button>
+<button id="no">No</button>
+
+<h2 id="result"></h2>
+</div>
+
+<script>
+
+function yesClicked(){
+    document.getElementById("result").innerHTML = "Yiee! 😝❤️";
+}
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function moveButton(){
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+</script>
+
+</body>
+</html>
